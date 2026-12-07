@@ -21,7 +21,7 @@ import {
 const NPM_COMMAND = "npm i @pererita/use-capture-element";
 
 const widthClasses: Record<PreviewWidth, string> = {
-  auto: "max-w-[720px]",
+  auto: "max-w-full",
   "640": "max-w-[640px]",
   "380": "max-w-[380px]",
 };
@@ -190,7 +190,7 @@ export default function PlaygroundPage() {
         </div>
       </header>
 
-      <main id="contenido" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main id="contenido" className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6">
         <h1 className="text-2xl font-semibold tracking-tight">
           Captura cualquier elemento del DOM
         </h1>
@@ -198,7 +198,7 @@ export default function PlaygroundPage() {
           Ajusta las opciones, revisa la vista previa y exporta. El código se actualiza en vivo.
         </p>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+        <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <section
             aria-labelledby="preview-title"
             className="order-1 overflow-hidden rounded-lg border bg-card lg:order-none"
@@ -229,7 +229,7 @@ export default function PlaygroundPage() {
                 ))}
               </div>
             </div>
-            <div className="canvas-grid flex justify-center p-4 sm:p-8">
+            <div className="canvas-grid flex justify-center p-4 sm:p-5">
               <div
                 className={cn(
                   "w-full transition-[max-width] motion-reduce:transition-none",
