@@ -263,7 +263,7 @@ export default function PlaygroundPage() {
             </div>
           </section>
 
-          <div className="order-2 lg:order-none lg:sticky lg:top-20">
+          <div className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:order-none lg:sticky lg:top-20">
             <Inspector
               options={options}
               onChange={updateOptions}
@@ -275,7 +275,7 @@ export default function PlaygroundPage() {
             />
           </div>
 
-          <div className="order-3 min-w-0 space-y-6 lg:order-none">
+          <div className="order-3 min-w-0 space-y-5 lg:col-start-1 lg:order-none">
             <CodePanel code={toSnippet(options)} onCopy={handleCopyCode} copied={copiedCode} />
             {result && (
               <ResultPanel
