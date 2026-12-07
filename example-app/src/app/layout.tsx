@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,25 +12,32 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
+const title = "useCaptureElement — Captura elementos del DOM en React";
+const description =
+  "Hook de React y Next.js para capturar cualquier elemento HTML como PNG, JPEG, WEBP, SVG o PDF, con marca de agua, scroll completo y copia al portapapeles.";
+
 export const metadata: Metadata = {
-  title: "useCaptureElement - Hook para capturar elementos en Next.js",
-  description:
-    "useCaptureElement es un hook de React y Next.js que permite capturar cualquier elemento HTML como imagen utilizando html2canvas.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
   keywords: [
-    "Next.js",
     "React",
-    "html2canvas",
+    "Next.js",
+    "hook",
     "captura de pantalla",
     "screenshot",
-    "hook",
-    "ShadCN",
-    "imagen",
+    "html-to-image",
+    "PDF",
+    "SVG",
   ],
   authors: [{ name: "Jesús Alfonso Perera Angel", url: "https://github.com/Pererita" }],
   openGraph: {
-    title: "useCaptureElement - Captura elementos HTML como imagen",
-    description:
-      "Hook de React y Next.js para capturar cualquier elemento HTML y descargarlo como imagen en formato PNG.",
+    title,
+    description,
     url: "https://github.com/Pererita/useCaptureElement",
     siteName: "useCaptureElement",
     images: [
@@ -43,6 +50,14 @@ export const metadata: Metadata = {
     ],
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
 };
 
 export default function RootLayout({
@@ -51,12 +66,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0B0F17] text-[#DAE2FD] overflow-x-hidden`}
-      >
-        {children}
-      </body>
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
